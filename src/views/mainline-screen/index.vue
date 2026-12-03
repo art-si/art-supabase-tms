@@ -158,6 +158,7 @@
                     <small>{{ order.executionCount }} 条执行运单</small>
                   </div>
                   <div class="flow-entities">
+                    <small class="flow-entity-label">关联车辆</small>
                     <template v-if="order.vehicles.length">
                       <component
                         :is="hasAuth('VehicleQuery:View') ? 'RouterLink' : 'span'"
@@ -179,6 +180,7 @@
                     <span v-else class="missing-link">待关联车辆</span>
                   </div>
                   <div class="flow-entities">
+                    <small class="flow-entity-label">承运司机</small>
                     <template v-if="order.drivers.length">
                       <component
                         :is="hasAuth('TmsDriverQuery:View') ? 'RouterLink' : 'span'"

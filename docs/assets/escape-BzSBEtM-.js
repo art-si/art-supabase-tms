@@ -1,1 +1,0 @@
-import{C as e}from"./hasIn-CYQ4Q5xB.js";import{s as t}from"./art-form-cuiAp-2k.js";var n=t({"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`,"'":`&#39;`}),r=/[&<>"']/g,i=RegExp(r.source);function a(t){return t=e(t),t&&i.test(t)?t.replace(r,n):t}export{a as t};
