@@ -1,0 +1,1 @@
+import{ja as e,na as t}from"./icon-DoSWpRN8.js";import{f as n,p as r}from"./input-C-3o8Two.js";var i=e.isFinite,a=Math.min;function o(e){var o=Math[e];return function(e,s){if(e=r(e),s=s==null?0:a(n(s),292),s&&i(e)){var c=(t(e)+`e`).split(`e`),l=o(c[0]+`e`+(+c[1]+s));return c=(t(l)+`e`).split(`e`),+(c[0]+`e`+(+c[1]-s))}return o(e)}}var s=o(`round`);export{s as t};

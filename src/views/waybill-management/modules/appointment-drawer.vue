@@ -191,6 +191,8 @@
 </template>
 
 <script setup lang="ts">
+  import { useTemplateRef } from 'vue'
+  import { validateArtFormForSubmit } from '@/utils/form/validate-art-form'
   import { createDateTimeFormatter } from '@/utils/ui/format'
   import dayjs from 'dayjs'
   import { ElMessage, type FormItemRule } from 'element-plus'
@@ -257,7 +259,7 @@
       anchorWaybillId: string
     }) => Promise<void>
   }>()
-  const formRefs = ref<InstanceType<typeof ArtForm>[]>([])
+  const formRefs = useTemplateRef<InstanceType<typeof ArtForm>[]>('formRefs')
   const waybill = ref<Api.Tms.Waybill.WaybillRecord | null>(null)
   const dispatchSnapshot = ref<AppointmentDispatchSnapshot | null>(null)
   const candidates = ref<AppointmentCandidate[]>([])
@@ -516,7 +518,7 @@
       form.entries = records.map(toEditable)
       if (!form.entries.length && canAdd.value) addEntry()
       await nextTick()
-      if (version === loadVersion) formRefs.value.forEach((instance) => instance.clearValidate())
+      if (version === loadVersion) formRefs.value?.forEach((instance) => instance.clearValidate())
     } catch (error) {
       if (version !== loadVersion) return
       loadFailed.value = true
@@ -615,13 +617,13 @@
       return false
     }
     if (!form.entries.length) return true
-    const valid = (
-      await Promise.all(formRefs.value.map((instance) => instance.validate().catch(() => false)))
-    ).every(Boolean)
-    if (!valid) return false
+    const forms = formRefs.value
+    if (!forms?.length) return false
     saving.value = true
     let savedCount = 0
     try {
+      const validation = await Promise.all(forms.map(validateArtFormForSubmit))
+      if (!validation.every(Boolean)) return false
       for (const entry of form.entries) {
         if (!canEditEntry(entry)) continue
         const payload: AppointmentSavePayload = {

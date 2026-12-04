@@ -1,0 +1,1 @@
+import{s as e}from"./art-form-BJ9r3Rbq.js";import{na as t}from"./icon-DoSWpRN8.js";var n=e({"&":`&amp;`,"<":`&lt;`,">":`&gt;`,'"':`&quot;`,"'":`&#39;`}),r=/[&<>"']/g,i=RegExp(r.source);function a(e){return e=t(e),e&&i.test(e)?e.replace(r,n):e}export{a as t};

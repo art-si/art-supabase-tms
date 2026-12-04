@@ -1,0 +1,1 @@
+import{o as e}from"./art-form-BJ9r3Rbq.js";import{Xi as t}from"./icon-DoSWpRN8.js";import{n,r}from"./unset-CvumODkM.js";import{r as i}from"./omit-D6A-PEGn.js";var a=r(function(r,a){var o=i(a);return n(o)&&(o=void 0),n(r)?e(r,t(a,1,n,!0),void 0,o):[]});export{a as t};
