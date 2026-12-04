@@ -1,1 +1,0 @@
-import{hi as e,ir as t}from"./icon-bkNtm8A8.js";import{u as n}from"./art-table-CdP3aynq.js";import{t as r}from"./tenant-scope-DI2mbEf8.js";function i(i){let a=r();return t(()=>n({effectiveTenantId:a.effectiveTenantId,requestedTenantId:e(i),isPlatformSuper:a.isPlatformScope}))}export{i as t};

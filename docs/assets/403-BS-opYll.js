@@ -1,1 +1,0 @@
-import{Fr as e,hr as t,or as n}from"./icon-bkNtm8A8.js";import{t as r}from"./art-permission-guard-L_F3fznE.js";var i=t({name:`Exception403`,__name:`index`,setup(t){return(t,i)=>(e(),n(r,{"force-denied":``,"resource-name":`目标页面`,"show-relogin":``,"viewport-centered":``}))}});export{i as default};
