@@ -140,7 +140,7 @@
           <p v-if="ocrBusy" role="status">
             {{
               ocrMode === 'local'
-                ? '正在本机提取文字，图片不会发送给模型服务。'
+                ? '正在本机识别文字，不会上传图片。'
                 : '正在识别证件影像，可能需要几十秒。'
             }}
           </p>
@@ -963,7 +963,7 @@
       if (requestId === ocrRequestId) {
         ocrError.value = getFriendlySupabaseErrorMessage(
           error,
-          '识别服务暂不可用，请稍后重试或联系管理员检查模型配置'
+          '暂时无法识别，请稍后重试或手动填写'
         )
       }
     } finally {
